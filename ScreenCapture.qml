@@ -4,6 +4,7 @@ import qs.Common
 import qs.Modules.Plugins
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -39,11 +40,11 @@ PluginComponent {
     }
 
     horizontalBarPill: Component {
-        DankIcon { name: "photo_camera"; size: root.iconSize; color: Theme.widgetIconColor; anchors.centerIn: parent }
+        DIcon { name: "photo_camera"; size: root.iconSize; color: Theme.widgetIconColor; anchors.centerIn: parent }
     }
 
     verticalBarPill: Component {
-        DankIcon { name: "photo_camera"; size: root.iconSize; color: Theme.widgetIconColor; anchors.horizontalCenter: parent.horizontalCenter }
+        DIcon { name: "photo_camera"; size: root.iconSize; color: Theme.widgetIconColor; anchors.horizontalCenter: parent.horizontalCenter }
     }
 
     popoutContent: Component {
@@ -59,7 +60,7 @@ PluginComponent {
 
                     StyledRect { width: parent.width; height: 32; radius: Theme.cornerRadius; color: areaMouse.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                         Row { anchors.fill: parent; anchors.leftMargin: Theme.spacingXS; spacing: Theme.spacingXS
-                            DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "crop_free"; size: 16; color: Theme.surfaceText }
+                            DIcon { anchors.verticalCenter: parent.verticalCenter; name: "crop_free"; size: 16; color: Theme.surfaceText }
                             StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.area; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText }
                         }
                         MouseArea { id: areaMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { popoutColumn.closePopout(); root.takeScreenshot("screenshot"); } }
@@ -67,7 +68,7 @@ PluginComponent {
 
                     StyledRect { width: parent.width; height: 32; radius: Theme.cornerRadius; color: screenMouse.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                         Row { anchors.fill: parent; anchors.leftMargin: Theme.spacingXS; spacing: Theme.spacingXS
-                            DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "desktop_windows"; size: 16; color: Theme.surfaceText }
+                            DIcon { anchors.verticalCenter: parent.verticalCenter; name: "desktop_windows"; size: 16; color: Theme.surfaceText }
                             StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.screen; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText }
                         }
                         MouseArea { id: screenMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { popoutColumn.closePopout(); root.takeScreenshot("screenshot-screen"); } }
@@ -75,7 +76,7 @@ PluginComponent {
 
                     StyledRect { width: parent.width; height: 32; radius: Theme.cornerRadius; color: windowMouse.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                         Row { anchors.fill: parent; anchors.leftMargin: Theme.spacingXS; spacing: Theme.spacingXS
-                            DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "window"; size: 16; color: Theme.surfaceText }
+                            DIcon { anchors.verticalCenter: parent.verticalCenter; name: "window"; size: 16; color: Theme.surfaceText }
                             StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.window; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText }
                         }
                         MouseArea { id: windowMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { popoutColumn.closePopout(); root.takeScreenshot("screenshot-window"); } }
@@ -84,7 +85,7 @@ PluginComponent {
                     // Hide cursor toggle
                     StyledRect { width: parent.width; height: 32; radius: Theme.cornerRadius; color: hideMouseArea.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                         Row { anchors.fill: parent; anchors.leftMargin: Theme.spacingXS; spacing: Theme.spacingXS
-                            DankIcon { anchors.verticalCenter: parent.verticalCenter; name: root.hideCursor ? "visibility_off" : "visibility"; size: 16; color: root.hideCursor ? Theme.primary : Theme.surfaceText }
+                            DIcon { anchors.verticalCenter: parent.verticalCenter; name: root.hideCursor ? "visibility_off" : "visibility"; size: 16; color: root.hideCursor ? Theme.primary : Theme.surfaceText }
                             StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.hideCursor; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText }
                         }
                         Rectangle { width: 32; height: 18; radius: 9; anchors.right: parent.right; anchors.rightMargin: Theme.spacingXS; anchors.verticalCenter: parent.verticalCenter; color: root.hideCursor ? Theme.primary : Theme.outlineVariant
@@ -96,7 +97,7 @@ PluginComponent {
                     // Language toggle
                     StyledRect { width: parent.width; height: 32; radius: Theme.cornerRadius; color: langMouse.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                         Row { anchors.fill: parent; anchors.leftMargin: Theme.spacingXS; spacing: Theme.spacingXS
-                            DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "language"; size: 16; color: Theme.surfaceText }
+                            DIcon { anchors.verticalCenter: parent.verticalCenter; name: "language"; size: 16; color: Theme.surfaceText }
                             StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.isZh ? "中文" : "English"; font.pixelSize: Theme.fontSizeSmall; color: Theme.primary; font.weight: Font.Bold }
                         }
                         MouseArea { id: langMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { root.langIndex = root.isZh ? 1 : 0; root.save("langIndex", root.langIndex); } }
